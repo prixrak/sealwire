@@ -1,4 +1,5 @@
 import { log as guardLog, violations, runProbes } from './leakguard.js';
+import { getAddress } from 'viem';
 import { generatePrivateKey, privateKeyToAccount } from 'viem/accounts';
 import { createWallet } from '../src/core/wallet.js';
 import { runSession } from '../src/core/session.js';
@@ -80,11 +81,19 @@ function show({ report, receipt }) {
 async function session() {
   $('run').disabled = true;
   $('log').textContent = '';
+  let recipient;
+  try {
+    recipient = $('to').value.trim() ? getAddress($('to').value.trim()) : undefined;
+  } catch {
+    say('that is not a valid address; nothing was sent');
+    $('run').disabled = false;
+    return;
+  }
   try {
     const { fetch, setupMs } = await connect();
     const flows = [];
     const wallet = createWallet({ fetchFn: fetch, account, record: (f) => flows.push(f) });
-    const { receipt, steps } = await runSession({ wallet, account, fetchFn: fetch, flows, environment: environment(), log: say });
+    const { receipt, steps } = await runSession({ wallet, account, fetchFn: fetch, flows, environment: environment(), log: say, recipient });
     say('trying to leak on purpose...');
     const probes = await runProbes();
     probes.forEach((p) => say(`${p.probe}: ${p.result}`));

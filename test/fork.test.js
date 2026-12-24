@@ -13,6 +13,7 @@ const ANVIL = process.env.ANVIL ?? 'anvil';
 const FORK = process.env.FORK_URL ?? 'https://data-seed-prebsc-1-s1.bnbchain.org:8545';
 const nodes = [];
 const account = privateKeyToAccount(generatePrivateKey());
+const FRIEND = privateKeyToAccount(generatePrivateKey()).address;
 const bscRpc = 'http://127.0.0.1:8611';
 const opbnbRpc = 'http://127.0.0.1:8612';
 
@@ -38,13 +39,14 @@ test('funded session: contract call, BEP-20 transfer, transfer, anchor, receipt'
   const flows = [];
   const wallet = createWallet({ fetchFn: fetch, account, bscRpc, opbnbRpc, pollMs: 200, record: (f) => flows.push(f) });
   const fetchFn = async (url, init) => (String(url).includes('ipify') ? new Response('192.0.2.1') : fetch(url, init));
-  const { receipt, steps, anchor } = await runSession({ wallet, account, fetchFn, flows, environment: 'fork test' });
+  const { receipt, steps, anchor } = await runSession({ wallet, account, fetchFn, flows, environment: 'fork test', recipient: FRIEND });
   assert.deepEqual(steps.filter((s) => !s.ok), []);
   assert.equal(anchor.status, 'success');
   assert.deepEqual(await verifyReceipt(receipt), { ok: true, problems: [] });
 
   const reader = createPublicClient({ transport: http(bscRpc) });
-  // Wrapped AMOUNT and sent it to itself, so the token balance is exactly AMOUNT.
-  assert.equal(await reader.readContract({ address: WBNB, abi: erc20Abi, functionName: 'balanceOf', args: [account.address] }), AMOUNT);
+  // The wrapped amount and the tBNB transfer both arrived at the recipient.
+  assert.equal(await reader.readContract({ address: WBNB, abi: erc20Abi, functionName: 'balanceOf', args: [FRIEND] }), AMOUNT);
+  assert.equal(await reader.getBalance({ address: FRIEND }), AMOUNT);
   assert.equal((await reader.getTransaction({ hash: anchor.hash })).input, anchor.digest);
 });

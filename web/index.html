@@ -22,6 +22,7 @@
 <p class="note">The key is made in this browser and stays in it. Testnet only: never send real funds. Without test BNB the session reads and reports, and skips the writes.</p>
 </section>
 <section>
+<p><label for="to">Send the test tokens to (optional; empty means your own address)</label><input id="to" placeholder="0x..." autocomplete="off" spellcheck="false"></p>
 <p><button id="run">Run a session</button> <button id="demo" class="quiet">Show a recorded session</button> <button id="leak" class="quiet">Try to leak</button></p>
 <p class="note">A session connects to the mixnet, reads BSC and opBNB testnet, wraps and sends test tokens if funded, anchors its digest on chain, tries to leak on purpose, and writes the report. It takes a minute or two.</p>
 <p id="state" role="status">not connected</p>

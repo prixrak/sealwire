@@ -12,7 +12,7 @@ export async function echoIp(fetchFn, record) {
   return ip;
 }
 
-export async function runSession({ wallet, account, fetchFn, flows, log = () => {}, environment }) {
+export async function runSession({ wallet, account, fetchFn, flows, log = () => {}, environment, recipient }) {
   const startedAt = new Date().toISOString();
   const steps = [];
   const step = async (name, run) => {
@@ -35,8 +35,8 @@ export async function runSession({ wallet, account, fetchFn, flows, log = () => 
   const writes = ['wrap tBNB into WBNB (contract call)', 'send WBNB (BEP-20 transfer)', 'send tBNB (transfer)'];
   if (status?.funded) {
     await step(writes[0], wallet.wrap);
-    await step(writes[1], () => wallet.transferToken());
-    await step(writes[2], () => wallet.transferBnb());
+    await step(writes[1], () => wallet.transferToken(recipient));
+    await step(writes[2], () => wallet.transferBnb(recipient));
   } else {
     for (const name of writes) steps.push({ name, ok: false, skipped: 'no test BNB on this address' });
     log('writes skipped: no test BNB on this address');

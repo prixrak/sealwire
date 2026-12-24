@@ -15,6 +15,7 @@ button.quiet { background: transparent; color: var(--accent); }
 button:disabled { opacity: .45; cursor: default; }
 a { color: var(--accent); }
 pre { white-space: pre-wrap; word-break: break-word; font-size: 13px; max-height: 320px; overflow: auto; margin: 0; }
+input { width: 100%; font: 13px ui-monospace, monospace; background: var(--bg); color: var(--fg); border: 1px solid var(--line); border-radius: 8px; padding: 10px; margin-top: 4px; }
 textarea { width: 100%; font: 12px/1.4 ui-monospace, monospace; background: var(--bg); color: var(--fg); border: 1px solid var(--line); border-radius: 8px; padding: 8px; }
 #banner { background: var(--accent); color: var(--bg); padding: 10px 14px; border-radius: 8px; font-weight: 600; }
 .scroll { overflow-x: auto; }

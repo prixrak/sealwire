@@ -25,6 +25,10 @@ test('unfunded session: passing report, skipped writes, valid receipt', async ()
   await context.route((url) => url.origin !== ORIGIN, (route) => { outside.push(route.request().url()); return route.abort(); });
   const page = await context.newPage();
   await page.goto(`${ORIGIN}/`);
+  await page.fill('#to', 'not an address');
+  await page.click('#run');
+  await page.waitForFunction(() => /not a valid address/.test(document.getElementById('log').textContent));
+  await page.fill('#to', '');
   await page.click('#run');
   await page.waitForFunction(() => /receipt signed|session failed/.test(document.getElementById('log').textContent), null, { timeout: 30_000 });
   const log = await page.textContent('#log');

@@ -13,7 +13,7 @@ Node.js 22.17 or newer.
 On the page:
 
 1. **Try to leak**: nine direct requests on purpose; each must say `blocked`. Works offline.
-2. **Run a session**: connects to the mixnet, reads BSC and opBNB testnet, writes if the address
+2. **Run a session** (optionally with a recipient address): connects to the mixnet, reads BSC and opBNB testnet, writes if the address
    holds test BNB, probes for leaks, shows the routing report, offers report and receipt.
 3. **Show a recorded session** (when a recording is bundled): clearly marked, sends nothing.
 4. **Check a receipt**: paste `receipt.json`.
