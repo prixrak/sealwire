@@ -12,11 +12,13 @@ Node.js 22.17 or newer.
 
 On the page:
 
-1. **Try to leak**: nine direct requests on purpose; each must say `blocked`. Works offline.
-2. **Run a session** (optionally with a recipient address): connects to the mixnet, reads BSC and opBNB testnet, writes if the address
-   holds test BNB, probes for leaks, shows the routing report, offers report and receipt.
-3. **Show a recorded session**: the run of 2026-12-24, clearly marked, sends nothing.
-4. **Check a receipt**: paste `receipt.json`.
+1. **Show a recorded session**: replays the run of 2026-12-24 at 10x speed, clearly marked, sends
+   nothing. The picture of the route lights up as far as each request got.
+2. **Try to leak**: nine direct requests on purpose; each mark must turn to `blocked`. Works offline.
+3. **Run a session** (optionally with a recipient address): connects to the mixnet, reads BSC and
+   opBNB testnet, writes if the address holds test BNB, probes for leaks, then shows the verdict,
+   three numbers and the full routing report in folded sections, and offers report and receipt.
+4. **Check a receipt**: filled in after a session, or paste `receipt.json`.
 5. **Measure the direct connection** (separate page, uses clearnet): adds the "without mixnet"
    column to the next report.
 
@@ -93,8 +95,13 @@ Command line:
 ## Tests
 
     npm test                                  # guard, wallet, receipt, report
-    CHROME=/path/to/chromium npm run test:browser   # built page: leak probes, policy, receipt, phone width
+    CHROME=/path/to/chromium npm run test:browser   # built page: every state, leak probes, policy, receipt, phone, contrast
     ANVIL=/path/to/anvil npm run test:fork    # full funded session on a local fork of BSC testnet
+
+    CHROME=/path/to/chromium node scripts/screenshots.mjs    # after a build: evidence/screenshots/
+
+The page tests use a stand-in for the mixnet client, so they need no network. The pictures show the
+recorded session.
 
 `box-run.sh` repeats the live runs on a Linux machine without installing anything system-wide.
 

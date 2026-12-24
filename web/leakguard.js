@@ -27,9 +27,11 @@ document.addEventListener('securitypolicyviolation', (e) => violations.push({ di
 const settle = () => new Promise((resolve) => setTimeout(resolve, 250));
 const TARGET = 'https://api.ipify.org';
 
-// Tries every direct route on purpose and reports what happened to each.
-export async function runProbes() {
+// Tries every direct route on purpose and reports what happened to each. `onResult` is
+// called after each attempt and awaited, so the page can show them one by one.
+export async function runProbes(onResult = () => {}) {
   const results = [];
+  const report = (result) => { results.push(result); return onResult(result); };
   const byGuard = async (name, run) => {
     let result = 'NOT BLOCKED';
     try {
@@ -37,13 +39,13 @@ export async function runProbes() {
     } catch (error) {
       if (/clearnet egress blocked/.test(error.message)) result = 'blocked';
     }
-    results.push({ probe: `${name} (page guard)`, result });
+    await report({ probe: `${name} (page guard)`, result });
   };
   const byPolicy = async (name, run) => {
     const before = violations.length;
     await run();
     await settle();
-    results.push({ probe: `${name} (browser content security policy)`, result: violations.length > before ? 'blocked' : 'NOT BLOCKED' });
+    await report({ probe: `${name} (browser content security policy)`, result: violations.length > before ? 'blocked' : 'NOT BLOCKED' });
   };
 
   await byGuard('fetch', () => window.fetch(TARGET));

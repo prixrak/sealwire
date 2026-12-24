@@ -12,37 +12,93 @@
 </head>
 <body>
 <main>
-<h1>Sealwire</h1>
-<p class="lead">Every balance check tells an RPC server which wallet lives at your internet address. This BNB testnet wallet sends its requests through the Nym mixnet, refuses every other route, and gives you a signed receipt of what it sent.</p>
-<div id="banner" hidden></div>
+<header class="hero">
+<div>
+<p class="brand">Sealwire</p>
+<h1>Check your BNB wallet without showing the server where you are.</h1>
+<p class="lead">This BNB testnet wallet sends its requests through the Nym mixnet, refuses every other route, and signs a receipt of what it sent.</p>
+<p class="actions"><button id="run">Run a session</button> <button id="demo" class="quiet">Show a recorded session</button></p>
+<p class="note">A session takes a minute or two. The recording plays in about 10 seconds and sends nothing.</p>
+</div>
+<figure>
+<p id="banner" hidden></p>
+<svg id="path" viewBox="0 0 360 172" data-phase="idle" role="img" aria-label="The route of a request: this page, entry gateway, three mix nodes, exit gateway, BNB node. A direct route from this page to the BNB node is barred.">
+<defs><pattern id="tint" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0 8L8 0M-2 2L2 -2M6 10L10 6M0 0L8 8M-2 6L2 10M6 -2L10 2"/></pattern></defs>
+<rect class="band" x="1" y="70" width="358" height="68" rx="8"/>
+<text class="band-name" x="180" y="87">Nym mixnet</text>
+<g class="direct"><path class="line" d="M49 34H164M196 34H311"/><circle class="stop" cx="180" cy="34" r="12"/><path class="bar" d="M173 34H187"/><text id="direct" x="180" y="62">direct route: blocked</text></g>
+<path class="case" d="M34 34V112H326V34"/>
+<path class="core core1" d="M34 34V112"/><path class="core core2" d="M34 112H326"/><path class="core core3" d="M326 112V34"/>
+<g class="hop page"><circle cx="34" cy="34" r="11"/><path class="cross" d="M30 30l8 8m0 -8l-8 8"/><text x="34" y="14">this page</text></g>
+<g class="hop entry mixed"><circle cx="34" cy="112" r="11"/><path class="cross" d="M30 108l8 8m0 -8l-8 8"/><text x="34" y="153">entry</text><text x="34" y="166">gateway</text></g>
+<g class="hop mix1 mixed"><circle cx="107" cy="112" r="11"/><path class="cross" d="M103 108l8 8m0 -8l-8 8"/><text x="107" y="153">mix</text><text x="107" y="166">node 1</text></g>
+<g class="hop mix2 mixed"><circle cx="180" cy="112" r="11"/><path class="cross" d="M176 108l8 8m0 -8l-8 8"/><text x="180" y="153">mix</text><text x="180" y="166">node 2</text></g>
+<g class="hop mix3 mixed"><circle cx="253" cy="112" r="11"/><path class="cross" d="M249 108l8 8m0 -8l-8 8"/><text x="253" y="153">mix</text><text x="253" y="166">node 3</text></g>
+<g class="hop exit mixed"><circle cx="326" cy="112" r="11"/><path class="cross" d="M322 108l8 8m0 -8l-8 8"/><text x="326" y="153">exit</text><text x="326" y="166">gateway</text></g>
+<g class="hop bnb"><circle cx="326" cy="34" r="11"/><path class="cross" d="M322 30l8 8m0 -8l-8 8"/><text x="326" y="14">BNB node</text></g>
+<g class="packet"><rect x="-8" y="-6" width="16" height="12" rx="1.5"/><path d="M-8 -5L0 1L8 -5"/><animateMotion dur="2.6s" repeatCount="indefinite" path="M34 34V112H326V34"/></g>
+</svg>
+<p class="state"><span id="state" role="status">Not connected. No request sent yet.</span><span id="timer" aria-hidden="true"></span></p>
+<p id="see" hidden><a href="#result">See the routing report</a></p>
+<figcaption class="note">The picture follows this page's own requests. The page cannot see single mix nodes.</figcaption>
+</figure>
+</header>
+
+<section id="result" hidden>
+<h2>Routing report</h2>
+<p id="result-from" class="tag" hidden></p>
+<div id="report"></div>
+<p id="compare" hidden>To put your own address next to it, <a href="baseline.html">measure the direct connection</a> first, then run a session again.</p>
+<p class="actions"><button id="save-report-html" class="quiet">Save report</button> <button id="save-report-json" class="quiet">Save JSON</button> <button id="save-receipt-json" class="quiet">Save receipt</button></p>
+</section>
+
+<div class="pair">
+<section>
+<h2>Nine attempts to leak</h2>
+<p>Each one tries to send a request straight out, as a bug or a tracker would.</p>
+<p class="actions"><button id="leak" class="solid">Try to leak</button> <span id="leak-note" role="status"></span></p>
+<ol id="marks">
+<li data-probe="fetch (page guard)"><b>fetch</b><span class="by">by the page</span><span class="word">not tried</span></li>
+<li data-probe="XMLHttpRequest (page guard)"><b>XHR request</b><span class="by">by the page</span><span class="word">not tried</span></li>
+<li data-probe="WebSocket (page guard)"><b>WebSocket</b><span class="by">by the page</span><span class="word">not tried</span></li>
+<li data-probe="sendBeacon (page guard)"><b>Beacon</b><span class="by">by the page</span><span class="word">not tried</span></li>
+<li data-probe="EventSource (page guard)"><b>Event stream</b><span class="by">by the page</span><span class="word">not tried</span></li>
+<li data-probe="WebRTC (page guard)"><b>WebRTC</b><span class="by">by the page</span><span class="word">not tried</span></li>
+<li data-probe="fetch with the unpatched function (browser content security policy)"><b>Original fetch</b><span class="by">by the browser</span><span class="word">not tried</span></li>
+<li data-probe="image tag (browser content security policy)"><b>Tracking pixel</b><span class="by">by the browser</span><span class="word">not tried</span></li>
+<li data-probe="request from a new worker (browser content security policy)"><b>Background worker</b><span class="by">by the browser</span><span class="word">not tried</span></li>
+</ol>
+</section>
+
 <section>
 <h2>Your throwaway testnet address</h2>
 <p><code id="address"></code></p>
-<p><button id="copy" class="quiet">Copy address</button></p>
-<p class="note">The key is made in this browser and stays in it. Testnet only: never send real funds. Without test BNB the session reads and reports, and skips the writes.</p>
+<p class="actions"><button id="copy" class="quiet">Copy address</button></p>
+<div id="wallet"></div>
+<details id="recipient"><summary>Send to another address (optional)</summary>
+<p><label for="to">Recipient of the test tokens; empty means your own address</label><input id="to" placeholder="0x..." autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="to-error"></p>
+<p id="to-error" class="error" role="alert"></p>
+</details>
+<p class="note">The key is made in this browser and stays in it. Testnet only: never send real funds.</p>
 </section>
-<section>
-<p><label for="to">Send the test tokens to (optional; empty means your own address)</label><input id="to" placeholder="0x..." autocomplete="off" spellcheck="false"></p>
-<p><button id="run">Run a session</button> <button id="demo" class="quiet">Show a recorded session</button> <button id="leak" class="quiet">Try to leak</button></p>
-<p class="note">A session connects to the mixnet, reads BSC and opBNB testnet, wraps and sends test tokens if funded, anchors its digest on chain, tries to leak on purpose, and writes the report. It takes a minute or two.</p>
-<p id="state" role="status">not connected</p>
-<pre id="log" aria-live="polite"></pre>
-</section>
-<section id="result" hidden>
-<h2>Routing report</h2>
-<p><button id="save-report-html" class="quiet">Save report (HTML)</button> <button id="save-report-json" class="quiet">Save report (JSON)</button> <button id="save-receipt-json" class="quiet">Save receipt</button></p>
-<div id="report"></div>
-</section>
+</div>
+
+<div class="pair">
 <section>
 <h2>Check a receipt</h2>
-<textarea id="verify-input" rows="4" placeholder="paste receipt.json"></textarea>
-<p><button id="verify" class="quiet">Verify</button> <span id="verify-result" role="status"></span></p>
+<p><label for="verify-input">After a session the receipt is filled in here. Change one character and it fails.</label></p>
+<textarea id="verify-input" rows="3" placeholder="paste receipt.json" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
+<p class="actions"><button id="verify" class="quiet">Verify</button> <span id="verify-result" role="status"></span></p>
 </section>
+
 <section>
 <h2>What this does not hide</h2>
 <p>The mixnet hides your network address from the RPC provider. It does not hide your wallet on chain: transactions are public, and the provider still sees which wallet is asked about. Your host sees you load the page unless you run it locally.</p>
 <p><a href="baseline.html">Measure the direct connection for comparison</a> (a separate page that does use clearnet).</p>
 </section>
+</div>
+
+<details id="log-fold"><summary>Session log</summary><pre id="log"></pre></details>
 </main>
 <script type="module" src="app.js"></script>
 </body>

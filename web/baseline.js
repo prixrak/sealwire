@@ -7,6 +7,7 @@ import { latencyRows, maskIp } from '../src/core/report.js';
 const $ = (id) => document.getElementById(id);
 $('measure').onclick = async () => {
   $('measure').disabled = true;
+  $('out').textContent = 'Measuring the direct connection. This takes a few seconds.';
   const flows = [];
   const record = (f) => flows.push(f);
   const direct = window.fetch.bind(window);

@@ -1,10 +1,10 @@
 # Routing report
 
-## Run
-- Environment: Browser, (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Saf
-- Generated: 2026-12-24T22:38:32.415Z
-- Tunnel setup: 7485 ms
-- Verdict: PASS (0 unexplained connections outside the mixnet, 0 bypass probes that got through)
+**The server saw 77.90.35.21, not the sender's own address (20.x.x.x).** PASS: every direct attempt was refused, and no connection outside the mixnet is left unexplained.
+
+- 10 of 10: mixnet requests answered
+- 9 of 9: direct attempts blocked
+- 0.9-1.7 s: per request (median by type); the first to each server 9-18 s; without the mixnet 0.03-0.23 s
 
 ## Every flow
 
@@ -33,7 +33,7 @@
 - Echo service: api.ipify.org
 - Through the mixnet: 77.90.35.21
 - Direct (masked): 20.x.x.x
-- different: true
+- different: yes
 
 ## Bypass check
 - Mechanism: page guard over the request APIs, plus the browser content security policy
@@ -83,12 +83,16 @@
 | connect-src (worker) https://api.ipify.org | refused | blocked, nothing sent |
 
 ## Wallet actions
+- This address held less than 0.001 test BNB, so no transfer was tried.
 
-| action | outcome |
-| --- | --- |
-| source IP seen through the mixnet | ok |
-| BSC testnet status | ok |
-| opBNB testnet status | ok |
-| wrap tBNB into WBNB (contract call) | skipped: no test BNB on this address |
-| send WBNB (BEP-20 transfer) | skipped: no test BNB on this address |
-| send tBNB (transfer) | skipped: no test BNB on this address |
+| action | outcome | transaction |
+| --- | --- | --- |
+| source IP seen through the mixnet | ok |  |
+| BSC testnet status | ok |  |
+| opBNB testnet status | ok |  |
+
+## Run
+- Environment: Browser, (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Saf
+- Generated: 2026-12-24T22:38:32.415Z
+- Tunnel setup: 7485 ms
+- Verdict: PASS (0 unexplained connections outside the mixnet, 0 bypass probes that got through)

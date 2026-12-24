@@ -1,10 +1,10 @@
 # Routing report
 
-## Run
-- Environment: Node 22.23.2, linux
-- Generated: 2026-12-24T22:37:24.097Z
-- Tunnel setup: 1657 ms
-- Verdict: PASS (0 unexplained connections outside the mixnet, 0 bypass probes that got through)
+**The server saw 213.226.71.95, not the sender's own address (20.x.x.x).** PASS: every direct attempt was refused, and no connection outside the mixnet is left unexplained.
+
+- 10 of 10: mixnet requests answered
+- 3 of 3: direct attempts blocked
+- 0.4-1.4 s: per request (median by type); the first to each server 3.8-11 s; without the mixnet 0.03-0.24 s
 
 ## Every flow
 
@@ -33,7 +33,7 @@
 - Echo service: api.ipify.org
 - Through the mixnet: 213.226.71.95
 - Direct (masked): 20.x.x.x
-- different: true
+- different: yes
 
 ## Bypass check
 - Mechanism: in-process default-deny guard (TCP, TLS, DNS, UDP, child processes) and an independent net.client.socket observer
@@ -73,12 +73,16 @@
 | opbnb-testnet-rpc.bnbchain.org:443 | baseline | deliberate direct baseline for this report |
 
 ## Wallet actions
+- This address held less than 0.001 test BNB, so no transfer was tried.
 
-| action | outcome |
-| --- | --- |
-| source IP seen through the mixnet | ok |
-| BSC testnet status | ok |
-| opBNB testnet status | ok |
-| wrap tBNB into WBNB (contract call) | skipped: no test BNB on this address |
-| send WBNB (BEP-20 transfer) | skipped: no test BNB on this address |
-| send tBNB (transfer) | skipped: no test BNB on this address |
+| action | outcome | transaction |
+| --- | --- | --- |
+| source IP seen through the mixnet | ok |  |
+| BSC testnet status | ok |  |
+| opBNB testnet status | ok |  |
+
+## Run
+- Environment: Node 22.23.2, linux
+- Generated: 2026-12-24T22:37:24.097Z
+- Tunnel setup: 1657 ms
+- Verdict: PASS (0 unexplained connections outside the mixnet, 0 bypass probes that got through)
