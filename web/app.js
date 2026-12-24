@@ -27,7 +27,7 @@ let artefacts = {};
 $('address').textContent = account.address;
 $('copy').onclick = () => navigator.clipboard.writeText(account.address).then(() => { $('copy').textContent = 'Copied'; });
 
-const environment = () => `Browser, ${navigator.userAgent.replace(/^Mozilla\/5\.0 /, '').slice(0, 90)}`;
+const environment = () => `Browser, ${navigator.userAgent.replace(/^Mozilla\/5\.0 /, '').slice(0, 140)}`;
 
 async function connect() {
   if (tunnel) return tunnel;

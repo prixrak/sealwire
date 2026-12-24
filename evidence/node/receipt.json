@@ -1,0 +1,119 @@
+{
+  "body": {
+    "wallet": "0x72E8a8143651F46De056A7c408FCA0D602cD5337",
+    "session": {
+      "startedAt": "2026-12-24T22:36:53.552Z",
+      "environment": "Node 22.23.2, linux",
+      "mixIp": "213.226.71.95",
+      "steps": [
+        {
+          "name": "source IP seen through the mixnet",
+          "ok": true,
+          "result": "213.226.71.95"
+        },
+        {
+          "name": "BSC testnet status",
+          "ok": true,
+          "result": {
+            "chain": "BSC testnet (97)",
+            "block": "150424511",
+            "tbnb": "0",
+            "token": "WBNB",
+            "tokenBalance": "0",
+            "nonce": 0,
+            "funded": false
+          }
+        },
+        {
+          "name": "opBNB testnet status",
+          "ok": true,
+          "result": {
+            "chain": "opBNB testnet (5611)",
+            "block": "237370050",
+            "tbnb": "0"
+          }
+        },
+        {
+          "name": "wrap tBNB into WBNB (contract call)",
+          "ok": false,
+          "skipped": "no test BNB on this address"
+        },
+        {
+          "name": "send WBNB (BEP-20 transfer)",
+          "ok": false,
+          "skipped": "no test BNB on this address"
+        },
+        {
+          "name": "send tBNB (transfer)",
+          "ok": false,
+          "skipped": "no test BNB on this address"
+        }
+      ],
+      "flows": [
+        {
+          "url": "https://api.ipify.org",
+          "method": "GET",
+          "ok": true,
+          "ms": 3758
+        },
+        {
+          "url": "https://bsc-testnet-rpc.publicnode.com",
+          "method": "eth_chainId",
+          "ok": true,
+          "ms": 11418
+        },
+        {
+          "url": "https://bsc-testnet-rpc.publicnode.com",
+          "method": "eth_blockNumber",
+          "ok": true,
+          "ms": 379
+        },
+        {
+          "url": "https://bsc-testnet-rpc.publicnode.com",
+          "method": "eth_getBalance",
+          "ok": true,
+          "ms": 461
+        },
+        {
+          "url": "https://bsc-testnet-rpc.publicnode.com",
+          "method": "eth_call",
+          "ok": true,
+          "ms": 730
+        },
+        {
+          "url": "https://bsc-testnet-rpc.publicnode.com",
+          "method": "eth_getTransactionCount",
+          "ok": true,
+          "ms": 651
+        },
+        {
+          "url": "https://bsc-testnet-rpc.publicnode.com",
+          "method": "eth_call",
+          "ok": true,
+          "ms": 2012
+        },
+        {
+          "url": "https://opbnb-testnet-rpc.bnbchain.org",
+          "method": "eth_chainId",
+          "ok": true,
+          "ms": 6082
+        },
+        {
+          "url": "https://opbnb-testnet-rpc.bnbchain.org",
+          "method": "eth_blockNumber",
+          "ok": true,
+          "ms": 607
+        },
+        {
+          "url": "https://opbnb-testnet-rpc.bnbchain.org",
+          "method": "eth_getBalance",
+          "ok": true,
+          "ms": 939
+        }
+      ]
+    },
+    "anchor": null
+  },
+  "signer": "0x72E8a8143651F46De056A7c408FCA0D602cD5337",
+  "signature": "0xd1e42609d79e85ddfa896742c1e24a293eb93cdfd4636a26dceb0532887839224a695d4c23c438820c60024e6b773802839b98feee71f142b609b551f7d8cd811b"
+}

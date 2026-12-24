@@ -1,0 +1,23 @@
+{
+ "log": [
+  "mixnet ready in 7485 ms",
+  "source IP seen through the mixnet...",
+  "source IP seen through the mixnet: 77.90.35.21",
+  "BSC testnet status...",
+  "BSC testnet status: chain BSC testnet (97), block 150424650, tbnb 0, token WBNB, tokenBalance 0, nonce 0, funded false",
+  "opBNB testnet status...",
+  "opBNB testnet status: chain opBNB testnet (5611), block 237370332, tbnb 0",
+  "writes skipped: no test BNB on this address",
+  "trying to leak on purpose...",
+  "fetch (page guard): blocked",
+  "XMLHttpRequest (page guard): blocked",
+  "WebSocket (page guard): blocked",
+  "sendBeacon (page guard): blocked",
+  "EventSource (page guard): blocked",
+  "WebRTC (page guard): blocked",
+  "fetch with the unpatched function (browser content security policy): blocked",
+  "image tag (browser content security policy): blocked",
+  "request from a new worker (browser content security policy): blocked",
+  "receipt signed. Verdict: PASS"
+ ]
+}

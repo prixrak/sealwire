@@ -15,7 +15,7 @@ On the page:
 1. **Try to leak**: nine direct requests on purpose; each must say `blocked`. Works offline.
 2. **Run a session** (optionally with a recipient address): connects to the mixnet, reads BSC and opBNB testnet, writes if the address
    holds test BNB, probes for leaks, shows the routing report, offers report and receipt.
-3. **Show a recorded session** (when a recording is bundled): clearly marked, sends nothing.
+3. **Show a recorded session**: the run of 2026-12-24, clearly marked, sends nothing.
 4. **Check a receipt**: paste `receipt.json`.
 5. **Measure the direct connection** (separate page, uses clearnet): adds the "without mixnet"
    column to the next report.
@@ -28,6 +28,31 @@ Command line, same session code:
 To fund the throwaway address: ask the official BNB Chain Telegram bot
 (@bnbchain_official_bot) or use https://www.bnbchain.org/en/testnet-faucet (it asks for
 0.002 BNB on mainnet). Never put real funds on this key.
+
+## Verified
+
+Run of 2026-12-24 on a Linux virtual machine, through the real Nym mixnet, with a throwaway
+address that held no test BNB. Files are in `evidence/`.
+
+| | page in headless Chromium | command line, Node 22 |
+|---|---|---|
+| tunnel setup | 7.5 s | 1.7 s |
+| source IP differs from direct | yes | yes |
+| reads on BSC testnet and opBNB testnet | ok | ok |
+| direct requests tried on purpose | 9 of 9 blocked | 3 of 3 blocked |
+| unexplained connections | 0 | 0 |
+| median, repeat requests to a host | about 0.9 to 1.7 s (direct 0.03 to 0.23 s) | about 0.4 to 1.4 s (direct 0.03 to 0.24 s) |
+| first request to a new host | about 9 to 18 s | about 4 to 11 s |
+
+Chromium's own network log for that session (`evidence/browser/net.json`) lists only the local
+page, `validator.nymtech.net` and one gateway WebSocket: no RPC host and no echo host was
+resolved or requested by the browser outside the mixnet.
+
+Sample sizes are small: one session in each column, one to six requests per flow.
+
+**Not verified:** no transaction has been confirmed on the public testnet (the address was not
+funded). The writes are tested on a local fork of BSC testnet only. The page has not been run on
+a phone, in Safari or in Firefox.
 
 ## What a judge can check, criterion by criterion
 
@@ -70,6 +95,8 @@ Command line:
     npm test                                  # guard, wallet, receipt, report
     CHROME=/path/to/chromium npm run test:browser   # built page: leak probes, policy, receipt, phone width
     ANVIL=/path/to/anvil npm run test:fork    # full funded session on a local fork of BSC testnet
+
+`box-run.sh` repeats the live runs on a Linux machine without installing anything system-wide.
 
 ## Third-party code
 

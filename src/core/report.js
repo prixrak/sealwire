@@ -71,7 +71,7 @@ const escape = (v) => String(v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<':
 
 export function sectionsHtml(r) {
   return sections(r).map((s) => `<section><h2>${escape(s.title)}</h2>${(s.lines ?? []).map((l) => `<p>${escape(l)}</p>`).join('')}${
-    s.head ? `<div class="scroll"><table><thead><tr>${s.head.map((h) => `<th>${escape(h)}</th>`).join('')}</tr></thead><tbody>${s.rows.map((row) => `<tr>${row.map((v) => `<td>${escape(v)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>` : ''
+    s.head ? `<div class="scroll"><table><thead><tr>${s.head.map((h) => `<th>${escape(h)}</th>`).join('')}</tr></thead><tbody>${s.rows.map((row) => `<tr>${row.map((v, i) => `<td data-label="${escape(s.head[i])}">${escape(v)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>` : ''
   }</section>`).join('\n');
 }
 
