@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; connect-src https://validator.nymtech.net wss:; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="x-dns-prefetch-control" content="off">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sealwire: a BNB wallet that only talks through the mixnet</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<h1>Sealwire</h1>
+<p class="lead">Every balance check tells an RPC server which wallet lives at your internet address. This BNB testnet wallet sends its requests through the Nym mixnet, refuses every other route, and gives you a signed receipt of what it sent.</p>
+<div id="banner" hidden></div>
+<section>
+<h2>Your throwaway testnet address</h2>
+<p><code id="address"></code></p>
+<p><button id="copy" class="quiet">Copy address</button></p>
+<p class="note">The key is made in this browser and stays in it. Testnet only: never send real funds. Without test BNB the session reads and reports, and skips the writes.</p>
+</section>
+<section>
+<p><button id="run">Run a session</button> <button id="demo" class="quiet">Show a recorded session</button> <button id="leak" class="quiet">Try to leak</button></p>
+<p class="note">A session connects to the mixnet, reads BSC and opBNB testnet, wraps and sends test tokens if funded, anchors its digest on chain, tries to leak on purpose, and writes the report. It takes a minute or two.</p>
+<p id="state" role="status">not connected</p>
+<pre id="log" aria-live="polite"></pre>
+</section>
+<section id="result" hidden>
+<h2>Routing report</h2>
+<p><button id="save-report-html" class="quiet">Save report (HTML)</button> <button id="save-report-json" class="quiet">Save report (JSON)</button> <button id="save-receipt-json" class="quiet">Save receipt</button></p>
+<div id="report"></div>
+</section>
+<section>
+<h2>Check a receipt</h2>
+<textarea id="verify-input" rows="4" placeholder="paste receipt.json"></textarea>
+<p><button id="verify" class="quiet">Verify</button> <span id="verify-result" role="status"></span></p>
+</section>
+<section>
+<h2>What this does not hide</h2>
+<p>The mixnet hides your network address from the RPC provider. It does not hide your wallet on chain: transactions are public, and the provider still sees which wallet is asked about. Your host sees you load the page unless you run it locally.</p>
+<p><a href="baseline.html">Measure the direct connection for comparison</a> (a separate page that does use clearnet).</p>
+</section>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

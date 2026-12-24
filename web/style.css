@@ -1,0 +1,22 @@
+:root { color-scheme: light dark; --bg: #fafaf7; --fg: #17181a; --muted: #5d6167; --line: #dcdcd5; --card: #fff; --accent: #8a6400; }
+@media (prefers-color-scheme: dark) { :root { --bg: #121315; --fg: #ececea; --muted: #a2a6ad; --line: #303237; --card: #1a1b1e; --accent: #f0b90b; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.55 system-ui, sans-serif; }
+main { max-width: 860px; margin: 0 auto; padding: 20px 14px 60px; }
+h1 { margin: 0 0 6px; font-size: 30px; }
+h2 { font-size: 18px; margin: 0 0 8px; }
+section { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px; margin: 14px 0; }
+#report section { border: 0; padding: 0; margin: 18px 0; }
+.lead { color: var(--muted); }
+.note { color: var(--muted); font-size: 14px; }
+code { word-break: break-all; }
+button { font: inherit; padding: 10px 16px; border-radius: 8px; border: 1px solid var(--accent); background: var(--accent); color: var(--bg); cursor: pointer; }
+button.quiet { background: transparent; color: var(--accent); }
+button:disabled { opacity: .45; cursor: default; }
+a { color: var(--accent); }
+pre { white-space: pre-wrap; word-break: break-word; font-size: 13px; max-height: 320px; overflow: auto; margin: 0; }
+textarea { width: 100%; font: 12px/1.4 ui-monospace, monospace; background: var(--bg); color: var(--fg); border: 1px solid var(--line); border-radius: 8px; padding: 8px; }
+#banner { background: var(--accent); color: var(--bg); padding: 10px 14px; border-radius: 8px; font-weight: 600; }
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; }
+td, th { border: 1px solid var(--line); padding: 5px 7px; text-align: left; vertical-align: top; overflow-wrap: anywhere; min-width: 64px; }

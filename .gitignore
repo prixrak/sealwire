@@ -1,4 +1,12 @@
 node_modules/
+dist/
 .throwaway-key
-report.md
-report.json
+/report.md
+/report.json
+/report.html
+/receipt.json
+.node/
+.dl/
+.pw/
+.netlog.json
+.baseline.json

@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src https://api.ipify.org https://bsc-testnet-rpc.publicnode.com https://opbnb-testnet-rpc.bnbchain.org; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sealwire: direct baseline</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<h1>Direct baseline (clearnet)</h1>
+<p class="lead">This page is the deliberate exception. When you press the button, an IP echo service and two public testnet RPC servers see your internet address. They are asked only about the zero address, never about your wallet.</p>
+<p><button id="measure">Measure without the mixnet</button></p>
+<pre id="out"></pre>
+<p><a href="index.html">Back to the wallet</a></p>
+</main>
+<script type="module" src="baseline.js"></script>
+</body>
+</html>

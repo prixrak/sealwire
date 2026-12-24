@@ -6,7 +6,7 @@ import tls from 'node:tls';
 import dns from 'node:dns';
 import dgram from 'node:dgram';
 import { exec } from 'node:child_process';
-import { events, installGuard, setPhase } from '../src/guard.js';
+import { events, installGuard, setPhase } from '../../src/node/guard.js';
 
 // A local server stands in for "the outside world": it counts what really arrives.
 let server;
