@@ -1,10 +1,10 @@
 # Routing report
 
-**The server saw 77.90.35.21, not the sender's own address (20.x.x.x).** PASS: every direct attempt was refused, and no connection outside the mixnet is left unexplained.
+**The server saw 13.140.148.249, not the sender's own address (20.x.x.x).** PASS: every direct attempt was refused, and no connection outside the mixnet is left unexplained.
 
 - 10 of 10: mixnet requests answered
 - 9 of 9: direct attempts blocked
-- 0.9-1.7 s: per request (median by type); the first to each server 9-18 s; without the mixnet 0.03-0.23 s
+- 0.3-0.7 s: per request (median by type); the first to each server 9-14 s; without the mixnet 0.03-0.22 s
 
 ## Every flow
 
@@ -31,7 +31,7 @@
 
 ## Source IP
 - Echo service: api.ipify.org
-- Through the mixnet: 77.90.35.21
+- Through the mixnet: 13.140.148.249
 - Direct (masked): 20.x.x.x
 - different: yes
 
@@ -55,15 +55,15 @@
 
 | flow | sent | ok | mixnet ms | direct ms | direct samples |
 | --- | --- | --- | --- | --- | --- |
-| GET api.ipify.org | 1 | 1 | 8547 | 141 | 1 |
-| eth_chainId bsc-testnet-rpc.publicnode.com | 1 | 1 | 17725 | 35 | 3 |
-| eth_blockNumber bsc-testnet-rpc.publicnode.com | 1 | 1 | 1027 | 33 | 1 |
-| eth_getBalance bsc-testnet-rpc.publicnode.com | 1 | 1 | 1015 | 39 | 3 |
-| eth_call bsc-testnet-rpc.publicnode.com | 2 | 2 | 1733 | 41 | 6 |
-| eth_getTransactionCount bsc-testnet-rpc.publicnode.com | 1 | 1 | 885 | 28 | 3 |
-| eth_chainId opbnb-testnet-rpc.bnbchain.org | 1 | 1 | 12317 | 234 | 3 |
-| eth_blockNumber opbnb-testnet-rpc.bnbchain.org | 1 | 1 | 1162 | 234 | 1 |
-| eth_getBalance opbnb-testnet-rpc.bnbchain.org | 1 | 1 | 1043 | 234 | 3 |
+| GET api.ipify.org | 1 | 1 | 13836 | 109 | 1 |
+| eth_chainId bsc-testnet-rpc.publicnode.com | 1 | 1 | 9131 | 32 | 3 |
+| eth_blockNumber bsc-testnet-rpc.publicnode.com | 1 | 1 | 540 | 36 | 1 |
+| eth_getBalance bsc-testnet-rpc.publicnode.com | 1 | 1 | 503 | 31 | 3 |
+| eth_call bsc-testnet-rpc.publicnode.com | 2 | 2 | 418 | 39 | 6 |
+| eth_getTransactionCount bsc-testnet-rpc.publicnode.com | 1 | 1 | 334 | 36 | 3 |
+| eth_chainId opbnb-testnet-rpc.bnbchain.org | 1 | 1 | 13215 | 222 | 3 |
+| eth_blockNumber opbnb-testnet-rpc.bnbchain.org | 1 | 1 | 718 | 223 | 1 |
+| eth_getBalance opbnb-testnet-rpc.bnbchain.org | 1 | 1 | 629 | 222 | 3 |
 
 ## Connections seen outside the mixnet
 
@@ -92,7 +92,7 @@
 | opBNB testnet status | ok |  |
 
 ## Run
-- Environment: Browser, (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Saf
-- Generated: 2026-12-24T22:38:32.415Z
-- Tunnel setup: 7485 ms
+- Environment: Browser, (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36
+- Generated: 2026-12-24T23:04:43.385Z
+- Tunnel setup: 3267 ms
 - Verdict: PASS (0 unexplained connections outside the mixnet, 0 bypass probes that got through)

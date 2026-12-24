@@ -1,12 +1,12 @@
 {
  "log": [
-  "mixnet ready in 7485 ms",
+  "mixnet ready in 3267 ms",
   "source IP seen through the mixnet...",
-  "source IP seen through the mixnet: 77.90.35.21",
+  "source IP seen through the mixnet: 13.140.148.249",
   "BSC testnet status...",
-  "BSC testnet status: chain BSC testnet (97), block 150424650, tbnb 0, token WBNB, tokenBalance 0, nonce 0, funded false",
+  "BSC testnet status: chain BSC testnet (97), block 150428141, tbnb 0, token WBNB, tokenBalance 0, nonce 0, funded false",
   "opBNB testnet status...",
-  "opBNB testnet status: chain opBNB testnet (5611), block 237370332, tbnb 0",
+  "opBNB testnet status: chain opBNB testnet (5611), block 237376614, tbnb 0",
   "writes skipped: no test BNB on this address",
   "trying to leak on purpose...",
   "fetch (page guard): blocked",

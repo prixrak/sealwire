@@ -3,13 +3,13 @@
  "requestedOrigins": {
   "http://127.0.0.1:8799": 40,
   "https://validator.nymtech.net": 49,
-  "wss://nym-exit.blr2.blockfend.com:9001": 6
+  "wss://silentrelay15.testnet25.capetown:9001": 6
  },
  "resolvedHosts": {
   "http://127.0.0.1:8799": 1,
   "validator.nymtech.net": 15,
   "https://validator.nymtech.net": 16,
-  "https://nym-exit.blr2.blockfend.com:9001": 1,
-  "nym-exit.blr2.blockfend.com": 1
+  "https://silentrelay15.testnet25.capetown:9001": 1,
+  "silentrelay15.testnet25.capetown": 1
  }
 }

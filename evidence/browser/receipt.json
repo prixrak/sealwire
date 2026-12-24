@@ -2,21 +2,21 @@
   "body": {
     "wallet": "0x72E8a8143651F46De056A7c408FCA0D602cD5337",
     "session": {
-      "startedAt": "2026-12-24T22:37:44.447Z",
-      "environment": "Browser, (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Saf",
-      "mixIp": "77.90.35.21",
+      "startedAt": "2026-12-24T23:04:01.241Z",
+      "environment": "Browser, (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36",
+      "mixIp": "13.140.148.249",
       "steps": [
         {
           "name": "source IP seen through the mixnet",
           "ok": true,
-          "result": "77.90.35.21"
+          "result": "13.140.148.249"
         },
         {
           "name": "BSC testnet status",
           "ok": true,
           "result": {
             "chain": "BSC testnet (97)",
-            "block": "150424650",
+            "block": "150428141",
             "tbnb": "0",
             "token": "WBNB",
             "tokenBalance": "0",
@@ -29,7 +29,7 @@
           "ok": true,
           "result": {
             "chain": "opBNB testnet (5611)",
-            "block": "237370332",
+            "block": "237376614",
             "tbnb": "0"
           }
         },
@@ -54,66 +54,66 @@
           "url": "https://api.ipify.org",
           "method": "GET",
           "ok": true,
-          "ms": 8547
+          "ms": 13836
         },
         {
           "url": "https://bsc-testnet-rpc.publicnode.com",
           "method": "eth_chainId",
           "ok": true,
-          "ms": 17725
+          "ms": 9131
         },
         {
           "url": "https://bsc-testnet-rpc.publicnode.com",
           "method": "eth_blockNumber",
           "ok": true,
-          "ms": 1027
+          "ms": 540
         },
         {
           "url": "https://bsc-testnet-rpc.publicnode.com",
           "method": "eth_getBalance",
           "ok": true,
-          "ms": 1015
+          "ms": 503
         },
         {
           "url": "https://bsc-testnet-rpc.publicnode.com",
           "method": "eth_call",
           "ok": true,
-          "ms": 2591
+          "ms": 488
         },
         {
           "url": "https://bsc-testnet-rpc.publicnode.com",
           "method": "eth_getTransactionCount",
           "ok": true,
-          "ms": 885
+          "ms": 334
         },
         {
           "url": "https://bsc-testnet-rpc.publicnode.com",
           "method": "eth_call",
           "ok": true,
-          "ms": 875
+          "ms": 348
         },
         {
           "url": "https://opbnb-testnet-rpc.bnbchain.org",
           "method": "eth_chainId",
           "ok": true,
-          "ms": 12317
+          "ms": 13215
         },
         {
           "url": "https://opbnb-testnet-rpc.bnbchain.org",
           "method": "eth_blockNumber",
           "ok": true,
-          "ms": 1162
+          "ms": 718
         },
         {
           "url": "https://opbnb-testnet-rpc.bnbchain.org",
           "method": "eth_getBalance",
           "ok": true,
-          "ms": 1043
+          "ms": 629
         }
       ]
     },
     "anchor": null
   },
   "signer": "0x72E8a8143651F46De056A7c408FCA0D602cD5337",
-  "signature": "0xfed49e85faa7b22f89bee4590bdd153fa0f5fda21b053487f1e0b6178f8453564d73badf8609a6f705304051269e6e47eba52c4202ae4097c35a7c3f276dbde01c"
+  "signature": "0x86b2c6ac3aec1deac304a78f11dec8b07dc2cf7e21b0bbed499c90b7f3de2a441d3472b7a3cfca438fe3a9c06433b08efe73a6a85b23d691ba3aa34332c48d2e1b"
 }

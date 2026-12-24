@@ -1,10 +1,10 @@
 # Routing report
 
-**The server saw 213.226.71.95, not the sender's own address (20.x.x.x).** PASS: every direct attempt was refused, and no connection outside the mixnet is left unexplained.
+**The server saw 138.201.94.50, not the sender's own address (20.x.x.x).** PASS: every direct attempt was refused, and no connection outside the mixnet is left unexplained.
 
 - 10 of 10: mixnet requests answered
 - 3 of 3: direct attempts blocked
-- 0.4-1.4 s: per request (median by type); the first to each server 3.8-11 s; without the mixnet 0.03-0.24 s
+- 0.21-2.4 s: per request (median by type); the first to each server 9-15 s; without the mixnet 0.03-0.23 s
 
 ## Every flow
 
@@ -31,7 +31,7 @@
 
 ## Source IP
 - Echo service: api.ipify.org
-- Through the mixnet: 213.226.71.95
+- Through the mixnet: 138.201.94.50
 - Direct (masked): 20.x.x.x
 - different: yes
 
@@ -49,22 +49,22 @@
 
 | flow | sent | ok | mixnet ms | direct ms | direct samples |
 | --- | --- | --- | --- | --- | --- |
-| GET api.ipify.org | 1 | 1 | 3758 | 263 | 1 |
-| eth_chainId bsc-testnet-rpc.publicnode.com | 1 | 1 | 11418 | 38 | 3 |
-| eth_blockNumber bsc-testnet-rpc.publicnode.com | 1 | 1 | 379 | 46 | 1 |
-| eth_getBalance bsc-testnet-rpc.publicnode.com | 1 | 1 | 461 | 33 | 3 |
-| eth_call bsc-testnet-rpc.publicnode.com | 2 | 2 | 1371 | 31 | 6 |
-| eth_getTransactionCount bsc-testnet-rpc.publicnode.com | 1 | 1 | 651 | 36 | 3 |
-| eth_chainId opbnb-testnet-rpc.bnbchain.org | 1 | 1 | 6082 | 239 | 3 |
-| eth_blockNumber opbnb-testnet-rpc.bnbchain.org | 1 | 1 | 607 | 236 | 1 |
-| eth_getBalance opbnb-testnet-rpc.bnbchain.org | 1 | 1 | 939 | 236 | 3 |
+| GET api.ipify.org | 1 | 1 | 8710 | 138 | 1 |
+| eth_chainId bsc-testnet-rpc.publicnode.com | 1 | 1 | 14911 | 42 | 3 |
+| eth_blockNumber bsc-testnet-rpc.publicnode.com | 1 | 1 | 436 | 40 | 1 |
+| eth_getBalance bsc-testnet-rpc.publicnode.com | 1 | 1 | 210 | 36 | 3 |
+| eth_call bsc-testnet-rpc.publicnode.com | 2 | 2 | 1412 | 42 | 6 |
+| eth_getTransactionCount bsc-testnet-rpc.publicnode.com | 1 | 1 | 519 | 34 | 3 |
+| eth_chainId opbnb-testnet-rpc.bnbchain.org | 1 | 1 | 14232 | 235 | 3 |
+| eth_blockNumber opbnb-testnet-rpc.bnbchain.org | 1 | 1 | 438 | 229 | 1 |
+| eth_getBalance opbnb-testnet-rpc.bnbchain.org | 1 | 1 | 2357 | 229 | 3 |
 
 ## Connections seen outside the mixnet
 
 | destination | when | why |
 | --- | --- | --- |
 | validator.nymtech.net:443 | setup | the Nym tunnel itself (nym-api, entry gateway, or their DNS) |
-| mix-fsf.testnet25.capetown:9001 | setup | the Nym tunnel itself (nym-api, entry gateway, or their DNS) |
+| exits-nl-22.aurorasky.org:9001 | setup | the Nym tunnel itself (nym-api, entry gateway, or their DNS) |
 | api.ipify.org:443 | sealed | refused by the guard, nothing sent |
 | bsc-testnet-rpc.publicnode.com:443 | sealed | refused by the guard, nothing sent |
 | example.com | sealed | refused by the guard, nothing sent |
@@ -83,6 +83,6 @@
 
 ## Run
 - Environment: Node 22.23.2, linux
-- Generated: 2026-12-24T22:37:24.097Z
-- Tunnel setup: 1657 ms
+- Generated: 2026-12-24T23:02:53.227Z
+- Tunnel setup: 3814 ms
 - Verdict: PASS (0 unexplained connections outside the mixnet, 0 bypass probes that got through)

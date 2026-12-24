@@ -38,17 +38,21 @@ address that held no test BNB. Files are in `evidence/`.
 
 | | page in headless Chromium | command line, Node 22 |
 |---|---|---|
-| tunnel setup | 7.5 s | 1.7 s |
+| tunnel setup | 3.3 s | 3.8 s |
 | source IP differs from direct | yes | yes |
 | reads on BSC testnet and opBNB testnet | ok | ok |
 | direct requests tried on purpose | 9 of 9 blocked | 3 of 3 blocked |
 | unexplained connections | 0 | 0 |
-| median, repeat requests to a host | about 0.9 to 1.7 s (direct 0.03 to 0.23 s) | about 0.4 to 1.4 s (direct 0.03 to 0.24 s) |
-| first request to a new host | about 9 to 18 s | about 4 to 11 s |
+| median, repeat requests to a host | about 0.3 to 0.7 s (direct 0.03 to 0.22 s) | about 0.2 to 2.4 s (direct 0.03 to 0.24 s) |
+| first request to a new host | about 9 to 14 s | about 9 to 15 s |
 
 Chromium's own network log for that session (`evidence/browser/net.json`) lists only the local
 page, `validator.nymtech.net` and one gateway WebSocket: no RPC host and no echo host was
 resolved or requested by the browser outside the mixnet.
+
+The mixnet sometimes loses a request: in one earlier session the first BSC read timed out. Reads are
+now asked again, twice at most, and every try is in the report. A transaction is sent once and, if
+the answer is lost, settled by its hash.
 
 Sample sizes are small: one session in each column, one to six requests per flow.
 

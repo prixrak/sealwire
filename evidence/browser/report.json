@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-12-24T22:38:32.415Z",
-  "environment": "Browser, (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Saf",
-  "tunnelSetupMs": 7485,
+  "generatedAt": "2026-12-24T23:04:43.385Z",
+  "environment": "Browser, (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36",
+  "tunnelSetupMs": 3267,
   "sourceIp": {
     "service": "api.ipify.org",
-    "mixnet": "77.90.35.21",
+    "mixnet": "13.140.148.249",
     "direct": "20.x.x.x",
     "different": true,
-    "directMeasuredAt": "2026-12-24T22:37:36.447Z"
+    "directMeasuredAt": "2026-12-24T23:03:57.465Z"
   },
   "bypass": {
     "mechanism": "page guard over the request APIs, plus the browser content security policy",
@@ -56,72 +56,72 @@
       "flow": "GET api.ipify.org",
       "sent": 1,
       "ok": 1,
-      "mixnetMs": 8547,
-      "directMs": 141,
+      "mixnetMs": 13836,
+      "directMs": 109,
       "directSamples": 1
     },
     {
       "flow": "eth_chainId bsc-testnet-rpc.publicnode.com",
       "sent": 1,
       "ok": 1,
-      "mixnetMs": 17725,
-      "directMs": 35,
+      "mixnetMs": 9131,
+      "directMs": 32,
       "directSamples": 3
     },
     {
       "flow": "eth_blockNumber bsc-testnet-rpc.publicnode.com",
       "sent": 1,
       "ok": 1,
-      "mixnetMs": 1027,
-      "directMs": 33,
+      "mixnetMs": 540,
+      "directMs": 36,
       "directSamples": 1
     },
     {
       "flow": "eth_getBalance bsc-testnet-rpc.publicnode.com",
       "sent": 1,
       "ok": 1,
-      "mixnetMs": 1015,
-      "directMs": 39,
+      "mixnetMs": 503,
+      "directMs": 31,
       "directSamples": 3
     },
     {
       "flow": "eth_call bsc-testnet-rpc.publicnode.com",
       "sent": 2,
       "ok": 2,
-      "mixnetMs": 1733,
-      "directMs": 41,
+      "mixnetMs": 418,
+      "directMs": 39,
       "directSamples": 6
     },
     {
       "flow": "eth_getTransactionCount bsc-testnet-rpc.publicnode.com",
       "sent": 1,
       "ok": 1,
-      "mixnetMs": 885,
-      "directMs": 28,
+      "mixnetMs": 334,
+      "directMs": 36,
       "directSamples": 3
     },
     {
       "flow": "eth_chainId opbnb-testnet-rpc.bnbchain.org",
       "sent": 1,
       "ok": 1,
-      "mixnetMs": 12317,
-      "directMs": 234,
+      "mixnetMs": 13215,
+      "directMs": 222,
       "directSamples": 3
     },
     {
       "flow": "eth_blockNumber opbnb-testnet-rpc.bnbchain.org",
       "sent": 1,
       "ok": 1,
-      "mixnetMs": 1162,
-      "directMs": 234,
+      "mixnetMs": 718,
+      "directMs": 223,
       "directSamples": 1
     },
     {
       "flow": "eth_getBalance opbnb-testnet-rpc.bnbchain.org",
       "sent": 1,
       "ok": 1,
-      "mixnetMs": 1043,
-      "directMs": 234,
+      "mixnetMs": 629,
+      "directMs": 222,
       "directSamples": 3
     }
   ],
@@ -192,14 +192,14 @@
     {
       "name": "source IP seen through the mixnet",
       "ok": true,
-      "result": "77.90.35.21"
+      "result": "13.140.148.249"
     },
     {
       "name": "BSC testnet status",
       "ok": true,
       "result": {
         "chain": "BSC testnet (97)",
-        "block": "150424650",
+        "block": "150428141",
         "tbnb": "0",
         "token": "WBNB",
         "tokenBalance": "0",
@@ -212,7 +212,7 @@
       "ok": true,
       "result": {
         "chain": "opBNB testnet (5611)",
-        "block": "237370332",
+        "block": "237376614",
         "tbnb": "0"
       }
     },

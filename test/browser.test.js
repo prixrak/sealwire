@@ -88,7 +88,7 @@ test('demo mode replays the recording, says so, and sends nothing', { skip: !rec
   assert.match(await page.textContent('#state'), /^Recording at 10x speed/);
   assert.equal(await page.textContent('#log'), recorded.log.join('\n'));
   await page.waitForSelector('#result', { state: 'visible', timeout: 20_000 });
-  assert.match(await page.textContent('#state'), /^Recording: the server saw 77\.90\.35\.21, not the sender's own address/);
+  assert.match(await page.textContent('#state'), new RegExp(`^Recording: the server saw ${recorded.report.sourceIp.mixnet.replaceAll('.', '\\.')}, not the sender's own address`));
   assert.match(await page.textContent('#result-from'), /^Recording of 24 December 2026/);
   assert.equal(await page.textContent('#leak-note'), '9 of 9 blocked in the recording');
   assert.match(await page.textContent('#wallet'), /In the recording: wallet 0x72E8\.\.\.5337/);
