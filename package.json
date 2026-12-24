@@ -13,7 +13,7 @@
     "verify": "node scripts/verify-receipt.mjs",
     "test": "node --test test/unit/*.test.js",
     "test:fork": "node --test test/fork.test.js",
-    "test:browser": "node scripts/build.mjs && node --test test/browser.test.js"
+    "test:browser": "node scripts/build.mjs && node --test --test-concurrency=1 test/browser.test.js test/session.browser.test.js"
   },
   "dependencies": {
     "@nymproject/mix-fetch": "3.1.2",
