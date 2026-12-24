@@ -6,10 +6,20 @@ export const ECHO = 'https://api.ipify.org';
 const short = (error) => String(error.details ?? error.shortMessage ?? error.message).split('\n')[0].slice(0, 160);
 
 export async function echoIp(fetchFn, record) {
-  const started = performance.now();
-  const ip = (await (await fetchFn(ECHO, { signal: AbortSignal.timeout(60_000) })).text()).trim();
-  record?.({ url: ECHO, method: 'GET', ok: true, ms: Math.round(performance.now() - started) });
-  return ip;
+  for (let left = 2; ; left -= 1) {
+    const started = performance.now();
+    const done = (ok) => record?.({ url: ECHO, method: 'GET', ok, ms: Math.round(performance.now() - started) });
+    try {
+      const signal = AbortSignal.timeout(30_000);
+      const late = new Promise((_, reject) => { signal.addEventListener('abort', () => reject(signal.reason), { once: true }); });
+      const ip = (await Promise.race([fetchFn(ECHO, { signal }).then((response) => response.text()), late])).trim();
+      done(true);
+      return ip;
+    } catch (error) {
+      done(false);
+      if (left === 0) throw error;
+    }
+  }
 }
 
 export async function runSession({ wallet, account, fetchFn, flows, log = () => {}, environment, recipient }) {

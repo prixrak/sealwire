@@ -1,7 +1,7 @@
 // BNB testnet wallet. Every JSON-RPC request goes through the `fetchFn` it is given;
 // transactions are built and signed locally, so the only calls are the ones listed here.
 import {
-  createPublicClient, encodeFunctionData, erc20Abi, formatEther, http, parseAbi, parseEther,
+  createPublicClient, encodeFunctionData, erc20Abi, formatEther, http, keccak256, parseAbi, parseEther,
 } from 'viem';
 import { bscTestnet, opBNBTestnet } from 'viem/chains';
 
@@ -15,14 +15,21 @@ export const MIN_BALANCE = parseEther('0.001');
 
 const wbnbAbi = parseAbi(['function deposit() payable']);
 
-export function createWallet({ fetchFn, account, record = () => {}, bscRpc = BSC_RPC, opbnbRpc = OPBNB_RPC, pollMs = 3000, receiptTimeoutMs = 180_000 }) {
-  const client = (chain, url) => {
+// The request got no answer at all, as opposed to a refusal by the node.
+const unanswered = (error) => Boolean(error.walk?.((cause) => cause.name === 'TimeoutError' || (cause.name === 'HttpRequestError' && !cause.status)));
+// Gives up on the caller's signal even when the transport ignores it.
+const aborted = (signal) => new Promise((_, reject) => {
+  signal?.addEventListener('abort', () => reject(new DOMException('no answer in time', 'AbortError')), { once: true });
+});
+
+export function createWallet({ fetchFn, account, record = () => {}, bscRpc = BSC_RPC, opbnbRpc = OPBNB_RPC, pollMs = 3000, receiptTimeoutMs = 180_000, requestTimeoutMs = 30_000 }) {
+  const client = (chain, url, retryCount) => {
     const timedFetch = async (input, init) => {
       const { method } = JSON.parse(init.body);
       const started = performance.now();
       const done = (ok) => record({ url: url, method, ok, ms: Math.round(performance.now() - started) });
       try {
-        const response = await fetchFn(input, init);
+        const response = await Promise.race([fetchFn(input, init), aborted(init.signal)]);
         done(response.ok);
         return response;
       } catch (error) {
@@ -30,10 +37,13 @@ export function createWallet({ fetchFn, account, record = () => {}, bscRpc = BSC
         throw error;
       }
     };
-    return createPublicClient({ chain, transport: http(url, { fetchFn: timedFetch, timeout: 60_000, retryCount: 0 }) });
+    return createPublicClient({ chain, transport: http(url, { fetchFn: timedFetch, timeout: requestTimeoutMs, retryCount, retryDelay: 200 }) });
   };
-  const bsc = client(bscTestnet, bscRpc);
-  const opbnb = client(opBNBTestnet, opbnbRpc);
+  // A mixnet request is sometimes lost: reads are asked again, twice at most. Each try is recorded.
+  const bsc = client(bscTestnet, bscRpc, 2);
+  const opbnb = client(opBNBTestnet, opbnbRpc, 2);
+  // A signed transaction goes out once; its hash is known before, so a lost answer is settled by polling.
+  const sender = client(bscTestnet, bscRpc, 0);
   const { address } = account;
 
   const requireChain = async (reader, chain) => {
@@ -48,7 +58,12 @@ export function createWallet({ fetchFn, account, record = () => {}, bscRpc = BSC
     const gasPrice = await bsc.getGasPrice();
     const gas = await bsc.estimateGas({ account: address, to, value, data });
     const signed = await account.signTransaction({ type: 'legacy', chainId: bscTestnet.id, nonce, gasPrice, gas: (gas * 12n) / 10n, to, value, data });
-    const hash = await bsc.sendRawTransaction({ serializedTransaction: signed });
+    const hash = keccak256(signed);
+    try {
+      await sender.sendRawTransaction({ serializedTransaction: signed });
+    } catch (error) {
+      if (!unanswered(error)) throw error;
+    }
     const deadline = Date.now() + receiptTimeoutMs;
     for (;;) {
       try {
