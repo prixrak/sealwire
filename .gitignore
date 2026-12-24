@@ -17,3 +17,4 @@ dist-test/
 .cli.log
 .pw.log
 .browser.log
+.apt.log

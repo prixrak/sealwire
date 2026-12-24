@@ -51,9 +51,15 @@ REAL="$(ls -d "$ROOT"/.pw/chromium_headless_shell-*/*/headless_shell "$ROOT"/.pw
 LIBPATH="$ROOT/.libs/usr/lib/x86_64-linux-gnu:$ROOT/.libs/usr/lib/x86_64-linux-gnu/nss:$ROOT/.libs/lib/x86_64-linux-gnu"
 missing() { LD_LIBRARY_PATH="$LIBPATH" ldd "$REAL" | grep 'not found'; }
 if missing > /dev/null; then
-  WANT="$(node node_modules/playwright-core/cli.js install-deps --dry-run chromium 2>&1 | sed -n "s/.*--no-install-recommends \([^\"']*\).*/\1/p" | head -1)"
-  NEED="$(apt-get install -s --no-install-recommends $WANT 2>/dev/null | awk '/^Inst /{print $2}')"
-  echo "packages to unpack: $(echo $NEED | wc -w)"
+  # Ubuntu 24.04 renamed some of these with a t64 suffix; take whichever this system knows.
+  WANT=""
+  for p in libatk1.0-0 libatk-bridge2.0-0 libatspi2.0-0 libasound2 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1; do
+    if apt-cache show "${p}t64" > /dev/null 2>&1; then WANT="$WANT ${p}t64"; else WANT="$WANT $p"; fi
+  done
+  # The simulation needs no rights and lists these plus whatever they depend on that is not installed.
+  NEED="$(apt-get install -s --no-install-recommends $WANT 2> .apt.log | awk '/^Inst /{print $2}')"
+  [ -n "$NEED" ] || { head -5 .apt.log; NEED="$WANT"; }
+  echo "packages to unpack: $(echo $NEED | wc -w): $(echo $NEED)"
   mkdir -p .debs .libs
   (cd .debs && apt-get download $NEED 2>&1 | grep -E '^(E|W):' | head -5
    for f in *.deb; do dpkg -x "$f" "$ROOT/.libs"; done)

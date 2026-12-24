@@ -3,6 +3,7 @@
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
+import { readFileSync } from 'node:fs';
 import { chromium } from 'playwright-core';
 import { generatePrivateKey, privateKeyToAccount } from 'viem/accounts';
 import { signReceipt } from '../src/core/receipt.js';
@@ -58,6 +59,19 @@ test('a receipt is verified on the page and an edited one is rejected', async ()
   await page.fill('#verify-input', JSON.stringify(receipt));
   await page.click('#verify');
   await page.waitForFunction(() => document.getElementById('verify-result').textContent.startsWith('Invalid'));
+});
+
+const recorded = JSON.parse(readFileSync(new URL('../web/recorded.json', import.meta.url), 'utf8'));
+test('demo mode replays the recording, says so, and sends nothing', { skip: !recorded && 'no recording bundled' }, async () => {
+  await page.click('#demo');
+  assert.match(await page.textContent('#banner'), /^DEMO: a recording/);
+  assert.ok(await page.isVisible('#banner'));
+  assert.equal(await page.textContent('#log'), recorded.log.join('\n'));
+  assert.ok(await page.isVisible('#result'));
+  await page.click('#verify');
+  await page.waitForFunction(() => document.getElementById('verify-result').textContent.startsWith('Valid'));
+  assert.equal(await page.textContent('#state'), 'not connected');
+  assert.deepEqual(outside, []);
 });
 
 test('the page fits a phone', async () => {
