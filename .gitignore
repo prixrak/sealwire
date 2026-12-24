@@ -11,3 +11,9 @@ dist-test/
 .pw/
 .netlog.json
 .baseline.json
+.libs/
+.debs/
+.chrome.sh
+.cli.log
+.pw.log
+.browser.log
